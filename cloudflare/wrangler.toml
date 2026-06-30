@@ -1,0 +1,9 @@
+name = "techcorp-hackathon-ynov"
+main = "src/index.js"
+compatibility_date = "2026-06-30"
+account_id = "5a2caa849582557dd53552750a004471"
+
+assets = { directory = "./public", binding = "ASSETS" }
+
+[ai]
+binding = "AI"

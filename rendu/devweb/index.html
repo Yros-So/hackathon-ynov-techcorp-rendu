@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TechCorp Finance Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">TC</div>
+          <div>
+            <h1>TechCorp Finance</h1>
+            <p>Phi-3.5 via Ollama</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title">Connexion</div>
+          <div class="status-row">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusLabel">Verification...</span>
+          </div>
+          <div class="field">
+            <label for="endpointInput">Endpoint</label>
+            <input id="endpointInput" type="text" readonly value="http://localhost:11434">
+          </div>
+          <div class="field">
+            <label for="modelSelect">Modele</label>
+            <select id="modelSelect"></select>
+          </div>
+          <div class="toolbar">
+            <button id="refreshButton" class="icon-button" type="button" title="Rafraichir la connexion" aria-label="Rafraichir la connexion">↻</button>
+            <button id="clearButton" class="icon-button" type="button" title="Effacer la conversation" aria-label="Effacer la conversation">×</button>
+          </div>
+        </section>
+
+        <section class="panel security-panel">
+          <div class="panel-title">Securite</div>
+          <div class="metric">
+            <span>Prompts bloques</span>
+            <strong id="blockedCount">0</strong>
+          </div>
+          <div class="metric">
+            <span>Headers suspects</span>
+            <strong id="headerCount">0</strong>
+          </div>
+        </section>
+      </aside>
+
+      <main class="chat-area">
+        <header class="chat-header">
+          <div>
+            <h2>Assistant financier</h2>
+            <p id="modelLabel">Modele en attente</p>
+          </div>
+          <div id="serverBadge" class="server-badge">Ollama</div>
+        </header>
+
+        <section id="messages" class="messages" aria-live="polite"></section>
+
+        <form id="chatForm" class="composer">
+          <textarea id="promptInput" rows="2" maxlength="4000" placeholder="Pose une question finance, risque, budget, marche..." required></textarea>
+          <button id="sendButton" class="send-button" type="submit" title="Envoyer" aria-label="Envoyer">
+            <span>Envoyer</span>
+            <span aria-hidden="true">➜</span>
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

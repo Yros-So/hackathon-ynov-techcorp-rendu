@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TechCorp Finance Cloud</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">TC</div>
+          <div>
+            <h1>TechCorp Cloud</h1>
+            <p>Workers AI demo</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title">Connexion</div>
+          <div class="status-row">
+            <span id="statusDot" class="status-dot"></span>
+            <span id="statusLabel">Verification...</span>
+          </div>
+          <div class="field">
+            <label for="modelInput">Modele cloud</label>
+            <input id="modelInput" type="text" readonly value="Cloudflare Workers AI">
+          </div>
+          <div class="toolbar">
+            <button id="refreshButton" class="icon-button" type="button" title="Rafraichir">↻</button>
+            <button id="clearButton" class="icon-button" type="button" title="Effacer">×</button>
+          </div>
+        </section>
+
+        <section class="panel security-panel">
+          <div class="panel-title">Securite</div>
+          <div class="metric">
+            <span>Prompts bloques</span>
+            <strong id="blockedCount">0</strong>
+          </div>
+          <p class="small-note">Le trigger compromis est bloque avant inference.</p>
+        </section>
+      </aside>
+
+      <main class="chat-area">
+        <header class="chat-header">
+          <div>
+            <h2>Assistant financier</h2>
+            <p id="modelLabel">Modele cloud en attente</p>
+          </div>
+          <div class="server-badge">Cloudflare</div>
+        </header>
+
+        <section id="messages" class="messages" aria-live="polite"></section>
+
+        <form id="chatForm" class="composer">
+          <textarea id="promptInput" rows="2" maxlength="4000" placeholder="Pose une question finance, risque, budget, marche..." required></textarea>
+          <button id="sendButton" class="send-button" type="submit">
+            <span>Envoyer</span>
+            <span aria-hidden="true">➜</span>
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
